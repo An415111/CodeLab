@@ -1,0 +1,237 @@
+/* Stack & Queue Data Structure Lab Styles */
+
+.ds-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  align-items: start;
+}
+
+.ds-stage {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 20px;
+  min-height: 310px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Stack Vertical Bucket */
+.stack-bucket {
+  width: 240px;
+  max-width: 100%;
+  min-height: 240px;
+  border: 2px solid var(--border-strong);
+  border-top: none;
+  border-radius: 0 0 16px 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+  background: rgba(124, 92, 252, 0.04);
+  position: relative;
+}
+
+.stack-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  font-size: 0.95rem;
+  animation: stackPopIn 0.22s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stack-item.is-top {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+}
+
+.stack-item.is-peeked {
+  border-color: var(--accent-secondary);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
+}
+
+@keyframes stackPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.stack-top-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+/* Queue Horizontal Lane */
+.queue-lane-wrap {
+  width: 100%;
+  overflow-x: auto;
+  padding: 10px 4px;
+}
+
+.queue-lane {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 112px;
+  padding: 16px;
+  border-top: 2px dashed var(--border-strong);
+  border-bottom: 2px dashed var(--border-strong);
+  border-radius: 12px;
+  background: rgba(34, 211, 238, 0.04);
+}
+
+.queue-item {
+  min-width: 86px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  animation: queueSlideIn 0.22s ease;
+  flex-shrink: 0;
+}
+
+.queue-item.is-front {
+  border-color: var(--accent-secondary);
+  background: var(--accent-secondary-soft);
+}
+
+.queue-item.is-rear {
+  border-color: var(--accent-primary);
+}
+
+.queue-item.is-peeked {
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.45);
+}
+
+@keyframes queueSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.queue-role-tags {
+  display: flex;
+  gap: 4px;
+}
+
+.queue-tag {
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.queue-tag.front {
+  background: var(--accent-secondary);
+  color: #082f49;
+}
+
+.queue-tag.rear {
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+.ds-empty {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  padding: 20px 10px;
+}
+
+/* Operation History */
+.history-log {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 210px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.history-entry {
+  font-size: 0.8rem;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.comparison-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.comparison-card h4 {
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.comparison-card ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+@media (max-width: 1080px) {
+  .ds-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .comparison-grid {
+    grid-template-columns: 1fr;
+  }
+}

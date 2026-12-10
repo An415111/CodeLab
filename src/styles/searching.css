@@ -1,0 +1,121 @@
+/* Binary Search Lab Styles */
+
+.search-stage {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 24px 18px;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.search-boxes-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.search-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 58px;
+}
+
+.search-box {
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 2px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.search-box.in-range {
+  border-color: rgba(124, 92, 252, 0.55);
+}
+
+.search-box.is-mid {
+  border-color: var(--color-warning);
+  background: var(--color-warning-soft);
+  transform: translateY(-4px);
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.35);
+}
+
+.search-box.is-found {
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
+  transform: scale(1.06);
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.45);
+}
+
+.search-box.is-eliminated {
+  opacity: 0.3;
+  border-style: dashed;
+  background: var(--bg-primary);
+}
+
+.search-index {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.pointer-badges {
+  display: flex;
+  gap: 3px;
+  min-height: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.ptr-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.ptr-left {
+  background: rgba(34, 211, 238, 0.2);
+  color: var(--accent-secondary);
+  border: 1px solid rgba(34, 211, 238, 0.45);
+}
+
+.ptr-mid {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+}
+
+.ptr-right {
+  background: var(--accent-primary-soft);
+  color: #a78bfa;
+  border: 1px solid rgba(124, 92, 252, 0.45);
+}
+
+@media (max-width: 560px) {
+  .search-box {
+    width: 48px;
+    height: 48px;
+    font-size: 0.92rem;
+  }
+
+  .search-cell {
+    min-width: 48px;
+  }
+}
